@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UPAV English Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green: #1B5E20;
+    --green-mid: #2E7D32;
+    --green-light: #4CAF50;
+    --green-pale: #E8F5E9;
+    --gold: #F9A825;
+    --gold-dark: #F57F17;
+    --white: #FAFAFA;
+    --gray: #546E7A;
+    --gray-light: #ECEFF1;
+    --dark: #1A1A2E;
+    --red: #C62828;
+    --shadow: 0 8px 32px rgba(27,94,32,0.13);
+    --radius: 18px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 7px; }
+  ::-webkit-scrollbar-track { background: var(--gray-light); }
+  ::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 10px; }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--green);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+    padding: 0 2rem;
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+  .brand-logo {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--gold); display: flex; align-items: center;
+    justify-content: center; font-size: 1.4rem; font-weight: 900;
+    color: var(--green); box-shadow: 0 2px 10px rgba(249,168,37,0.4);
+    flex-shrink: 0;
+  }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--white); font-weight: 700; line-height: 1.1;
+  }
+  .brand-sub { font-size: 0.68rem; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; }
+  nav { display: flex; align-items: center; gap: 4px; }
+  nav a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-size: 0.82rem; font-weight: 700; padding: 7px 11px; border-radius: 8px;
+    transition: all 0.22s; letter-spacing: 0.3px;
+  }
+  nav a:hover, nav a.active { background: rgba(255,255,255,0.15); color: var(--gold); }
+  .btn-admin {
+    background: var(--gold); color: var(--green); border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.82rem;
+    padding: 8px 16px; border-radius: 8px; transition: all 0.22s; margin-left: 8px;
+  }
+  .btn-admin:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 50%, #1565C0 100%);
+    padding: 80px 2rem 90px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(249,168,37,0.18); border: 1px solid rgba(249,168,37,0.4);
+    color: var(--gold); padding: 6px 14px; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 20px; animation: fadeDown 0.7s ease;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem); color: white;
+    line-height: 1.15; margin-bottom: 16px;
+    animation: fadeDown 0.7s ease 0.1s both;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    color: rgba(255,255,255,0.82); font-size: 1.05rem;
+    max-width: 560px; line-height: 1.7; margin-bottom: 32px;
+    animation: fadeDown 0.7s ease 0.2s both;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeDown 0.7s ease 0.3s both; }
+  .btn-primary {
+    background: var(--gold); color: var(--green); border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+    padding: 14px 28px; border-radius: 12px;
+    transition: all 0.25s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(249,168,37,0.35);
+  }
+  .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(249,168,37,0.45); }
+  .btn-outline {
+    background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5);
+    cursor: pointer; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1rem;
+    padding: 12px 26px; border-radius: 12px; transition: all 0.25s;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 50px; flex-wrap: wrap;
+    animation: fadeDown 0.7s ease 0.4s both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+
+  /* ===== SECTIONS GENERIC ===== */
+  section { padding: 70px 2rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-header { margin-bottom: 40px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--green-pale); color: var(--green); padding: 5px 13px;
+    border-radius: 50px; font-size: 0.75rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .section-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-light); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem); color: var(--dark); font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .section-desc { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+
+  /* ===== SECTION 1: VIDEOS ===== */
+  #videos { background: var(--white); }
+  .videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .video-card {
+    background: white; border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow); transition: all 0.28s; border: 1px solid rgba(0,0,0,0.05);
+  }
+  .video-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(27,94,32,0.18); }
+  .video-thumb {
+    width: 100%; aspect-ratio: 16/9; object-fit: cover;
+    background: linear-gradient(135deg, #C8E6C9, #A5D6A7);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .play-btn {
+    width: 56px; height: 56px; background: rgba(255,255,255,0.92);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    transition: all 0.22s;
+  }
+  .video-thumb:hover .play-btn { transform: scale(1.12); background: white; }
+  .video-info { padding: 16px; }
+  .video-level {
+    display: inline-block; padding: 3px 10px; border-radius: 50px;
+    font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .level-basic { background: #E8F5E9; color: #2E7D32; }
+  .level-mid { background: #FFF8E1; color: #F57F17; }
+  .level-adv { background: #FFEBEE; color: #C62828; }
+  .video-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 5px; color: var(--dark); }
+  .video-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+  .videos-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+  .filter-btn {
+    padding: 7px 16px; border-radius: 50px; border: 2px solid var(--gray-light);
+    background: white; cursor: pointer; font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 0.82rem; color: var(--gray); transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--green); background: var(--green); color: white; }
+
+  /* ===== SECTION 2: CLASSROOM ===== */
+  #classroom { background: linear-gradient(180deg, var(--gray-light) 0%, white 100%); }
+  .classroom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media(max-width:768px){ .classroom-grid{ grid-template-columns:1fr; } }
+  .classroom-main {
+    background: white; border-radius: var(--radius); padding: 36px;
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+    align-items: flex-start; gap: 20px;
+    border-left: 5px solid var(--green);
+  }
+  .classroom-icon-wrap {
+    width: 64px; height: 64px; background: #E8F0FE; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center; font-size: 2rem;
+  }
+  .classroom-main h3 { font-size: 1.4rem; font-weight: 800; color: var(--dark); }
+  .classroom-main p { color: var(--gray); line-height: 1.7; font-size: 0.95rem; }
+  .btn-classroom {
+    background: #1A73E8; color: white; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem;
+    padding: 13px 24px; border-radius: 12px; transition: all 0.25s;
+    display: flex; align-items: center; gap: 8px; text-decoration: none;
+    box-shadow: 0 4px 16px rgba(26,115,232,0.3);
+  }
+  .btn-classroom:hover { background: #1557B0; transform: translateY(-2px); }
+  .classroom-cards { display: flex; flex-direction: column; gap: 16px; }
+  .classroom-card {
+    background: white; border-radius: 14px; padding: 18px 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07); display: flex; gap: 14px;
+    align-items: flex-start; transition: all 0.22s; cursor: pointer;
+    border: 1px solid var(--gray-light);
+  }
+  .classroom-card:hover { box-shadow: 0 8px 28px rgba(27,94,32,0.12); transform: translateX(4px); }
+  .card-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .card-info h4 { font-weight: 800; font-size: 0.92rem; margin-bottom: 4px; }
+  .card-info p { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+  .card-date { font-size: 0.72rem; color: var(--green); font-weight: 700; margin-top: 4px; }
+  .steps-section { margin-top: 32px; }
+  .steps-title { font-weight: 800; font-size: 1rem; margin-bottom: 16px; color: var(--dark); }
+  .steps { display: flex; gap: 12px; flex-wrap: wrap; }
+  .step {
+    flex: 1; min-width: 130px; background: var(--green-pale);
+    border-radius: 12px; padding: 14px; text-align: center;
+  }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--green);
+    color: white; font-weight: 900; font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;
+  }
+  .step p { font-size: 0.78rem; color: var(--green-mid); font-weight: 700; }
+
+  /* ===== SECTION 3: EXERCISES ===== */
+  #ejercicios { background: white; }
+  .exercise-container {
+    background: white; border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden; border: 1px solid rgba(0,0,0,0.06);
+  }
+  .exercise-header {
+    background: linear-gradient(135deg, var(--green), var(--green-mid));
+    padding: 24px 28px; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .exercise-header h3 { color: white; font-size: 1.2rem; font-weight: 800; }
+  .exercise-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .meta-badge {
+    background: rgba(255,255,255,0.15); color: white; padding: 4px 12px;
+    border-radius: 50px; font-size: 0.75rem; font-weight: 700;
+  }
+  .exercise-body { padding: 28px; }
+  .question-block { margin-bottom: 28px; }
+  .question-num {
+    font-size: 0.75rem; color: var(--green); font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .question-text { font-weight: 700; font-size: 1rem; color: var(--dark); margin-bottom: 14px; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .option-label {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--gray-light); border-radius: 10px; padding: 12px 14px;
+    cursor: pointer; transition: all 0.2s; font-size: 0.9rem; font-weight: 600;
+    border: 2px solid transparent;
+  }
+  .option-label:hover { border-color: var(--green-light); background: var(--green-pale); }
+  .option-label input { accent-color: var(--green); width: 16px; height: 16px; }
+  .option-label.correct { background: #E8F5E9; border-color: var(--green-light); color: var(--green-mid); }
+  .option-label.incorrect { background: #FFEBEE; border-color: #EF9A9A; color: var(--red); }
+  .fill-input {
+    width: 100%; padding: 11px 16px; border-radius: 10px;
+    border: 2px solid var(--gray-light); font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem; font-weight: 600; transition: all 0.2s;
+    background: var(--gray-light);
+  }
+  .fill-input:focus { outline: none; border-color: var(--green-light); background: white; }
+  .fill-input.correct { border-color: var(--green-light); background: #E8F5E9; color: var(--green-mid); }
+  .fill-input.incorrect { border-color: #EF9A9A; background: #FFEBEE; color: var(--red); }
+  .divider { height: 1px; background: var(--gray-light); margin: 24px 0; }
+  .btn-grade {
+    background: var(--green); color: white; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+    padding: 14px 32px; border-radius: 12px; transition: all 0.25s;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 16px rgba(27,94,32,0.3);
+  }
+  .btn-grade:hover { background: var(--green-mid); transform: translateY(-2px); }
+  .btn-retry {
+    background: var(--gray-light); color: var(--dark); border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem;
+    padding: 12px 22px; border-radius: 12px; transition: all 0.2s; margin-left: 10px;
+  }
+  .btn-retry:hover { background: #CFD8DC; }
+  .result-box {
+    display: none; background: var(--green-pale); border-radius: 14px;
+    padding: 24px; margin-top: 20px; border-left: 5px solid var(--green);
+  }
+  .result-box.show { display: block; }
+  .result-score { font-size: 2.2rem; font-weight: 900; color: var(--green); }
+  .result-msg { font-size: 1rem; font-weight: 700; color: var(--green-mid); margin-top: 6px; }
+  .feedback-item {
+    display: flex; align-items: flex-start; gap: 10px; margin-top: 12px;
+    font-size: 0.88rem; padding: 10px 14px; border-radius: 10px;
+  }
+  .fb-correct { background: #E8F5E9; color: var(--green-mid); }
+  .fb-incorrect { background: #FFEBEE; color: var(--red); }
+
+  /* ===== SECTION 4: TAREAS ===== */
+  #tareas { background: var(--gray-light); }
+  .task-container { background: white; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .task-header {
+    background: linear-gradient(135deg, #1565C0, #0D47A1);
+    padding: 24px 28px; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .task-header h3 { color: white; font-size: 1.2rem; font-weight: 800; }
+  .timer-display {
+    background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 12px; padding: 8px 18px; display: flex; align-items: center; gap: 10px;
+  }
+  .timer-icon { font-size: 1.2rem; }
+  .timer-time { font-size: 1.5rem; font-weight: 900; color: white; font-variant-numeric: tabular-nums; }
+  .timer-time.warning { color: #FF8A65; animation: pulse 0.8s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .task-start-screen {
+    padding: 40px 28px; text-align: center;
+  }
+  .task-start-icon { font-size: 3.5rem; margin-bottom: 16px; }
+  .task-start-screen h4 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
+  .task-start-screen p { color: var(--gray); margin-bottom: 24px; font-size: 0.95rem; line-height: 1.7; }
+  .name-input-wrap { display: flex; gap: 12px; max-width: 420px; margin: 0 auto 24px; }
+  .name-input {
+    flex: 1; padding: 12px 16px; border-radius: 10px;
+    border: 2px solid var(--gray-light); font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem; font-weight: 600; transition: all 0.2s;
+  }
+  .name-input:focus { outline: none; border-color: #1A73E8; }
+  .btn-start {
+    background: #1A73E8; color: white; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem;
+    padding: 12px 22px; border-radius: 10px; transition: all 0.2s; white-space: nowrap;
+  }
+  .btn-start:hover { background: #1557B0; }
+  .task-body { padding: 28px; display: none; }
+  .task-body.show { display: block; }
+  .task-start-screen.hide { display: none; }
+  .student-greeting {
+    background: linear-gradient(90deg, #E3F2FD, #E8F5E9); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 24px; display: flex; align-items: center; gap: 10px;
+    font-weight: 700; color: var(--dark);
+  }
+  .progress-bar-wrap { background: var(--gray-light); border-radius: 50px; height: 8px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, #1A73E8, #34A853); border-radius: 50px; transition: width 0.4s; }
+  .btn-submit-task {
+    background: #1A73E8; color: white; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+    padding: 14px 32px; border-radius: 12px; transition: all 0.25s;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 16px rgba(26,115,232,0.3);
+  }
+  .btn-submit-task:hover { background: #1557B0; transform: translateY(-2px); }
+
+  /* ===== SECTION 5: COMENTARIOS ===== */
+  #comentarios { background: white; }
+  .comments-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media(max-width:768px){ .comments-grid{ grid-template-columns:1fr; } }
+  .comment-form {
+    background: white; border-radius: var(--radius); padding: 32px;
+    box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.05);
+  }
+  .comment-form h3 { font-weight: 800; font-size: 1.2rem; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-weight: 700; font-size: 0.85rem; color: var(--dark); margin-bottom: 6px; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 11px 14px; border-radius: 10px;
+    border: 2px solid var(--gray-light); font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem; font-weight: 600; transition: all 0.2s; background: var(--gray-light);
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none; border-color: var(--green-light); background: white;
+  }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .stars-wrap { display: flex; gap: 6px; }
+  .star { font-size: 1.6rem; cursor: pointer; color: #CFD8DC; transition: color 0.15s; }
+  .star.active { color: var(--gold); }
+  .btn-send {
+    width: 100%; background: var(--green); color: white; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+    padding: 13px; border-radius: 12px; transition: all 0.25s; margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-send:hover { background: var(--green-mid); }
+  .comments-list h3 { font-weight: 800; font-size: 1.1rem; margin-bottom: 20px; }
+  .comment-item {
+    background: var(--gray-light); border-radius: 14px; padding: 18px;
+    margin-bottom: 14px; border-left: 4px solid var(--green-light);
+    transition: all 0.2s;
+  }
+  .comment-item:hover { background: var(--green-pale); }
+  .comment-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .comment-author { font-weight: 800; font-size: 0.9rem; color: var(--dark); }
+  .comment-date { font-size: 0.75rem; color: var(--gray); }
+  .comment-text { font-size: 0.88rem; color: #37474F; line-height: 1.6; margin-bottom: 8px; }
+  .comment-type {
+    display: inline-block; padding: 3px 10px; border-radius: 50px;
+    font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+    background: var(--green-pale); color: var(--green);
+  }
+  .comment-stars { color: var(--gold); font-size: 0.85rem; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.7);
+    padding: 40px 2rem; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem;
+    color: var(--gold); font-weight: 700; margin-bottom: 8px;
+  }
+  footer p { font-size: 0.85rem; line-height: 1.7; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease both; }
+
+  /* ===== MODAL ADMIN ===== */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: white; border-radius: 20px; padding: 36px;
+    max-width: 420px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal h3 { font-weight: 900; font-size: 1.3rem; margin-bottom: 6px; }
+  .modal p { color: var(--gray); font-size: 0.9rem; margin-bottom: 20px; }
+  .modal-close { float: right; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--gray); }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:768px){
+    nav { display: none; }
+    .options { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .videos-filter { gap: 8px; }
+  }
+  @media(max-width:500px){
+    .header-inner { padding: 0; }
+    .name-input-wrap { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#">
+      <div class="brand-logo">U</div>
+      <div class="brand-text">
+        <span class="brand-name">UPAV English Hub</span>
+        <span class="brand-sub">Inglés · UPAV Veracruz</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#videos" class="active">📹 Videos</a>
+      <a href="#classroom">🎓 Classroom</a>
+      <a href="#ejercicios">✏️ Ejercicios</a>
+      <a href="#tareas">📋 Tareas</a>
+      <a href="#comentarios">💬 Comentarios</a>
+    </nav>
+    <button class="btn-admin" onclick="document.getElementById('adminModal').classList.add('show')">🔐 Admin</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🌟 <span>Plataforma Oficial de Inglés</span></div>
+    <h1>Aprende <span>Inglés</span> con<br/>UPAV Veracruz</h1>
+    <p>Tu espacio digital de estudio con videos, ejercicios interactivos, tareas con temporizador y conexión directa a Google Classroom.</p>
+    <div class="hero-btns">
+      <a href="#ejercicios" class="btn-primary">✏️ Practicar Ahora</a>
+      <a href="#classroom" class="btn-outline">🎓 Ir a Classroom</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Secciones</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Ejercicios</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Disponible</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: VIDEOS -->
+<section id="videos">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot"></div>Sección 1</div>
+      <h2 class="section-title">📹 Videoteca de Repaso</h2>
+      <p class="section-desc">Videos de YouTube seleccionados por tu docente para reforzar los temas del curso. Filtra por unidad o nivel.</p>
+    </div>
+    <div class="videos-filter">
+      <button class="filter-btn active" onclick="filterVideos('all', this)">Todos</button>
+      <button class="filter-btn" onclick="filterVideos('grammar', this)">Gramática</button>
+      <button class="filter-btn" onclick="filterVideos('vocabulary', this)">Vocabulario</button>
+      <button class="filter-btn" onclick="filterVideos('listening', this)">Listening</button>
+      <button class="filter-btn" onclick="filterVideos('speaking', this)">Speaking</button>
+    </div>
+    <div class="videos-grid" id="videosGrid">
+      <div class="video-card" data-cat="grammar">
+        <div class="video-thumb" onclick="openVideo('https://www.youtube.com/embed/K5i7zVjDG_s')">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-basic">Básico</span>
+          <div class="video-title">Present Simple — Uso y Estructura</div>
+          <div class="video-desc">Aprende a conjugar y usar el presente simple con ejemplos claros y prácticos.</div>
+        </div>
+      </div>
+      <div class="video-card" data-cat="vocabulary">
+        <div class="video-thumb" style="background:linear-gradient(135deg,#BBDEFB,#90CAF9);" onclick="openVideo('https://www.youtube.com/embed/E7ZA9JRFcFY')">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-mid">Intermedio</span>
+          <div class="video-title">Vocabulary: Daily Routines</div>
+          <div class="video-desc">Vocabulario esencial para hablar de tus rutinas diarias en inglés.</div>
+        </div>
+      </div>
+      <div class="video-card" data-cat="listening">
+        <div class="video-thumb" style="background:linear-gradient(135deg,#F8BBD0,#F48FB1);" onclick="openVideo('https://www.youtube.com/embed/t96bUvPFB2w')">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-adv">Avanzado</span>
+          <div class="video-title">Listening: English Conversations</div>
+          <div class="video-desc">Diálogos auténticos para entrenar tu comprensión auditiva del inglés.</div>
+        </div>
+      </div>
+      <div class="video-card" data-cat="grammar">
+        <div class="video-thumb" style="background:linear-gradient(135deg,#E1BEE7,#CE93D8);" onclick="openVideo('')">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-basic">Básico</span>
+          <div class="video-title">To Be — Affirmative, Negative & Questions</div>
+          <div class="video-desc">Dominando el verbo "to be" en sus tres formas con ejercicios incluidos.</div>
+        </div>
+      </div>
+      <div class="video-card" data-cat="speaking">
+        <div class="video-thumb" style="background:linear-gradient(135deg,#FFF9C4,#FFF176);" onclick="openVideo('')">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-mid">Intermedio</span>
+          <div class="video-title">Speaking: How to Introduce Yourself</div>
+          <div class="video-desc">Practica cómo presentarte en inglés con frases naturales y fluidas.</div>
+        </div>
+      </div>
+      <div class="video-card" data-cat="vocabulary">
+        <div class="video-thumb" style="background:linear-gradient(135deg,#B2EBF2,#80DEEA);" onclick="openVideo('')">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-basic">Básico</span>
+          <div class="video-title">Numbers, Colors & Shapes in English</div>
+          <div class="video-desc">Los elementos visuales más básicos del inglés explicados de forma divertida.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: CLASSROOM -->
+<section id="classroom">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot"></div>Sección 2</div>
+      <h2 class="section-title">🎓 Google Classroom</h2>
+      <p class="section-desc">Accede a los contenidos oficiales, sesiones en vivo y materiales de tu docente directamente desde aquí.</p>
+    </div>
+    <div class="classroom-grid">
+      <div>
+        <div class="classroom-main">
+          <div class="classroom-icon-wrap">🎓</div>
+          <h3>Contenidos Oficiales UPAV</h3>
+          <p>Accede a todos los materiales del curso, tareas oficiales, calificaciones y sesiones en vivo de Google Meet directamente desde Google Classroom.</p>
+          <a class="btn-classroom" href="https://classroom.google.com" target="_blank">
+            🎓 Abrir Google Classroom
+          </a>
+          <div style="background:var(--gray-light);border-radius:10px;padding:12px 16px;width:100%;">
+            <div style="font-size:0.78rem;color:var(--gray);font-weight:700;margin-bottom:4px;">Código de clase:</div>
+            <div style="font-size:1.2rem;font-weight:900;color:var(--green);letter-spacing:3px;">ABC123</div>
+          </div>
+        </div>
+        <div class="steps-section">
+          <div class="steps-title">¿Cómo unirme a la clase?</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><p>Entra a classroom.google.com</p></div>
+            <div class="step"><div class="step-num">2</div><p>Haz clic en "+" y "Unirme"</p></div>
+            <div class="step"><div class="step-num">3</div><p>Ingresa el código de clase</p></div>
+            <div class="step"><div class="step-num">4</div><p>¡Listo! Ya eres parte</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="classroom-cards">
+        <div class="classroom-card">
+          <div class="card-icon">📅</div>
+          <div class="card-info">
+            <h4>Próxima Sesión en Vivo</h4>
+            <p>Clase de repaso — Present Continuous & Past Simple</p>
+            <div class="card-date">📍 Miércoles, 26 Mar · 10:00 AM — Google Meet</div>
+          </div>
+        </div>
+        <div class="classroom-card">
+          <div class="card-icon">📄</div>
+          <div class="card-info">
+            <h4>Material Reciente</h4>
+            <p>PDF: "Grammar Reference Unit 3" subido por el docente</p>
+            <div class="card-date">📁 Subido el 23 Mar 2026</div>
+          </div>
+        </div>
+        <div class="classroom-card">
+          <div class="card-icon">📝</div>
+          <div class="card-info">
+            <h4>Tarea Pendiente en Classroom</h4>
+            <p>Writing Task: Describe your daily routine (100 words)</p>
+            <div class="card-date">⏰ Entrega: 28 Mar 2026</div>
+          </div>
+        </div>
+        <div class="classroom-card" style="border:2px dashed #1A73E8;background:#E8F0FE;">
+          <div class="card-icon">📹</div>
+          <div class="card-info">
+            <h4>Unirse a Google Meet</h4>
+            <p>Entra directamente a la sala de clases virtual</p>
+            <div class="card-date" style="color:#1A73E8;">🔗 meet.google.com/upav-english</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: EJERCICIOS -->
+<section id="ejercicios">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot"></div>Sección 3</div>
+      <h2 class="section-title">✏️ Ejercicios Interactivos</h2>
+      <p class="section-desc">Practica los temas del curso. Al terminar, califica tus respuestas y recibe retroalimentación inmediata.</p>
+    </div>
+    <div class="exercise-container">
+      <div class="exercise-header">
+        <h3>Unit 1 — Present Simple</h3>
+        <div class="exercise-meta">
+          <span class="meta-badge">📚 Gramática</span>
+          <span class="meta-badge">⭐ Básico</span>
+          <span class="meta-badge">10 preguntas</span>
+        </div>
+      </div>
+      <div class="exercise-body">
+        <!-- Q1 -->
+        <div class="question-block">
+          <div class="question-num">Pregunta 1 de 4</div>
+          <div class="question-text">1. She ___ to school every day. (go)</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="q1" value="a"/> go</label>
+            <label class="option-label"><input type="radio" name="q1" value="b"/> goes</label>
+            <label class="option-label"><input type="radio" name="q1" value="c"/> going</label>
+            <label class="option-label"><input type="radio" name="q1" value="d"/> went</label>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <!-- Q2 -->
+        <div class="question-block">
+          <div class="question-num">Pregunta 2 de 4</div>
+          <div class="question-text">2. Complete: "They ___ (not/like) vegetables."</div>
+          <input class="fill-input" id="q2" placeholder="Escribe tu respuesta aquí..."/>
+        </div>
+        <div class="divider"></div>
+        <!-- Q3 -->
+        <div class="question-block">
+          <div class="question-num">Pregunta 3 de 4</div>
+          <div class="question-text">3. Which sentence is correct?</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="q3" value="a"/> He don't work here.</label>
+            <label class="option-label"><input type="radio" name="q3" value="b"/> He doesn't work here.</label>
+            <label class="option-label"><input type="radio" name="q3" value="c"/> He not work here.</label>
+            <label class="option-label"><input type="radio" name="q3" value="d"/> He works not here.</label>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <!-- Q4 -->
+        <div class="question-block">
+          <div class="question-num">Pregunta 4 de 4</div>
+          <div class="question-text">4. True or False: "Do" is used with He/She/It in questions.</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="q4" value="true"/> ✅ True</label>
+            <label class="option-label"><input type="radio" name="q4" value="false"/> ❌ False</label>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;">
+          <button class="btn-grade" onclick="gradeExercise()">✅ Calificar mis respuestas</button>
+          <button class="btn-retry" onclick="retryExercise()">🔄 Reintentar</button>
+        </div>
+        <div class="result-box" id="resultBox">
+          <div class="result-score" id="resultScore"></div>
+          <div class="result-msg" id="resultMsg"></div>
+          <div id="feedbackItems" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: TAREAS -->
+<section id="tareas">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot"></div>Sección 4</div>
+      <h2 class="section-title">📋 Tareas con Temporizador</h2>
+      <p class="section-desc">Completa las tareas dentro del tiempo límite. El sistema guarda tu calificación automáticamente al terminar.</p>
+    </div>
+    <div class="task-container">
+      <div class="task-header">
+        <h3>Tarea 1 — Vocabulary & Grammar Review</h3>
+        <div class="timer-display">
+          <div class="timer-icon">⏱</div>
+          <div class="timer-time" id="timerDisplay">10:00</div>
+        </div>
+      </div>
+      <!-- START SCREEN -->
+      <div class="task-start-screen" id="taskStartScreen">
+        <div class="task-start-icon">📋</div>
+        <h4>Tarea: Unit 1 Review</h4>
+        <p>Esta tarea tiene <strong>4 preguntas</strong> y un tiempo límite de <strong>10 minutos</strong>.<br/>La tarea se enviará automáticamente cuando el tiempo termine.</p>
+        <div class="name-input-wrap">
+          <input class="name-input" id="studentName" placeholder="Tu nombre completo..." type="text"/>
+          <button class="btn-start" onclick="startTask()">▶ Comenzar</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--gray);">⚠️ Asegúrate de escribir tu nombre antes de comenzar.</p>
+      </div>
+      <!-- TASK BODY -->
+      <div class="task-body" id="taskBody">
+        <div class="student-greeting">
+          👤 <span id="greetingName">Estudiante</span> — ¡Mucho éxito! Responde con calma.
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="taskProgress" style="width:0%"></div>
+        </div>
+        <!-- Q1 -->
+        <div class="question-block">
+          <div class="question-num">Pregunta 1 de 4</div>
+          <div class="question-text">1. What is the plural of "child"?</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="tq1" value="a" onchange="updateProgress()"/> childs</label>
+            <label class="option-label"><input type="radio" name="tq1" value="b" onchange="updateProgress()"/> children</label>
+            <label class="option-label"><input type="radio" name="tq1" value="c" onchange="updateProgress()"/> childrens</label>
+            <label class="option-label"><input type="radio" name="tq1" value="d" onchange="updateProgress()"/> child's</label>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <!-- Q2 -->
+        <div class="question-block">
+          <div class="question-num">Pregunta 2 de 4</div>
+          <div class="question-text">2. Write the past tense of "eat":</div>
+          <input class="fill-input" id="tq2" placeholder="Escribe aquí..." onkeyup="updateProgress()"/>
+        </div>
+        <div class="divider"></div>
+        <!-- Q3 -->
+        <div class="question-block">
+          <div class="question-num">Pregunta 3 de 4</div>
+          <div class="question-text">3. ___ you speak English? (Can/Could)</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="tq3" value="a" onchange="updateProgress()"/> Can</label>
+            <label class="option-label"><input type="radio" name="tq3" value="b" onchange="updateProgress()"/> Could</label>
+            <label class="option-label"><input type="radio" name="tq3" value="c" onchange="updateProgress()"/> Cans</label>
+            <label class="option-label"><input type="radio" name="tq3" value="d" onchange="updateProgress()"/> Do can</label>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <!-- Q4 -->
+        <div class="question-block">
+          <div class="question-num">Pregunta 4 de 4</div>
+          <div class="question-text">4. The opposite of "hot" is:</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="tq4" value="a" onchange="updateProgress()"/> warm</label>
+            <label class="option-label"><input type="radio" name="tq4" value="b" onchange="updateProgress()"/> cold</label>
+            <label class="option-label"><input type="radio" name="tq4" value="c" onchange="updateProgress()"/> cool</label>
+            <label class="option-label"><input type="radio" name="tq4" value="d" onchange="updateProgress()"/> mild</label>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <button class="btn-submit-task" onclick="submitTask(false)">📤 Enviar Tarea</button>
+        <div class="result-box" id="taskResultBox" style="margin-top:20px;">
+          <div class="result-score" id="taskResultScore"></div>
+          <div class="result-msg" id="taskResultMsg"></div>
+          <div id="taskFeedback" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: COMENTARIOS -->
+<section id="comentarios">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag"><div class="dot"></div>Sección 5</div>
+      <h2 class="section-title">💬 Comentarios y Sugerencias</h2>
+      <p class="section-desc">¿Tienes dudas, sugerencias o comentarios para tu docente? ¡Escríbenos! Tu opinión mejora la plataforma.</p>
+    </div>
+    <div class="comments-grid">
+      <div class="comment-form">
+        <h3>📝 Escribe tu comentario</h3>
+        <div class="form-group">
+          <label class="form-label">Tu nombre (opcional)</label>
+          <input class="form-input" placeholder="Puedes escribir 'Anónimo'" id="commenterName"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tipo de mensaje</label>
+          <select class="form-select" id="commenterType">
+            <option>💡 Sugerencia</option>
+            <option>❓ Duda</option>
+            <option>💬 Comentario</option>
+            <option>🐛 Reporte de error</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Calificación de la plataforma</label>
+          <div class="stars-wrap" id="starsWrap">
+            <span class="star" onclick="rateStar(1)">★</span>
+            <span class="star" onclick="rateStar(2)">★</span>
+            <span class="star" onclick="rateStar(3)">★</span>
+            <span class="star" onclick="rateStar(4)">★</span>
+            <span class="star" onclick="rateStar(5)">★</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tu mensaje</label>
+          <textarea class="form-textarea" placeholder="Escribe aquí tu comentario o sugerencia..." id="commenterMsg" maxlength="500"></textarea>
+          <div style="font-size:0.75rem;color:var(--gray);text-align:right;margin-top:4px;" id="charCount">0/500</div>
+        </div>
+        <button class="btn-send" onclick="sendComment()">📨 Enviar comentario</button>
+        <div id="commentSuccess" style="display:none;margin-top:14px;background:#E8F5E9;border-radius:10px;padding:12px 16px;color:var(--green);font-weight:700;font-size:0.9rem;">
+          ✅ ¡Gracias! Tu comentario fue enviado exitosamente.
+        </div>
+      </div>
+      <div class="comments-list">
+        <h3>💬 Comentarios Recientes</h3>
+        <div class="comment-item">
+          <div class="comment-meta">
+            <span class="comment-author">👤 María G.</span>
+            <span class="comment-date">24 Mar 2026</span>
+          </div>
+          <div class="comment-text">Me encantó la sección de ejercicios, es muy fácil de usar y la retroalimentación inmediata me ayuda mucho a saber en qué debo mejorar. ¡Gracias!</div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:6px;">
+            <span class="comment-type">Comentario</span>
+            <span class="comment-stars">★★★★★</span>
+          </div>
+        </div>
+        <div class="comment-item">
+          <div class="comment-meta">
+            <span class="comment-author">👤 Anónimo</span>
+            <span class="comment-date">22 Mar 2026</span>
+          </div>
+          <div class="comment-text">Sería genial que agregaran más videos de pronunciación. Los que están disponibles son muy buenos pero quisiera más práctica de speaking.</div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:6px;">
+            <span class="comment-type">Sugerencia</span>
+            <span class="comment-stars">★★★★☆</span>
+          </div>
+        </div>
+        <div class="comment-item">
+          <div class="comment-meta">
+            <span class="comment-author">👤 Carlos M.</span>
+            <span class="comment-date">20 Mar 2026</span>
+          </div>
+          <div class="comment-text">¿Cuándo van a subir los videos de la Unidad 2? Ya terminé los ejercicios de la Unidad 1 y quiero seguir avanzando.</div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:6px;">
+            <span class="comment-type">Duda</span>
+            <span class="comment-stars">★★★★★</span>
+          </div>
+        </div>
+        <div id="newCommentsArea"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">UPAV English Hub</div>
+  <p>Universidad Popular Autónoma de Veracruz · Plataforma de Aprendizaje de Inglés<br/>
+  Diseñada para facilitar el acceso a la educación de calidad · 2026</p>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal" style="max-width:680px;padding:0;overflow:hidden;background:#000;">
+    <iframe id="videoFrame" width="100%" style="aspect-ratio:16/9;border:none;" src="" allowfullscreen></iframe>
+    <div style="padding:12px;background:#111;display:flex;justify-content:flex-end;">
+      <button onclick="closeVideo()" style="background:#444;color:white;border:none;cursor:pointer;padding:8px 16px;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:700;">✕ Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('adminModal').classList.remove('show')">✕</button>
+    <h3>🔐 Acceso Administrador</h3>
+    <p>Ingresa tus credenciales para acceder al panel de gestión de contenidos.</p>
+    <div class="form-group">
+      <label class="form-label">Correo electrónico</label>
+      <input class="form-input" type="email" placeholder="admin@upav.edu.mx"/>
+    </div>
+    <div class="form-group" style="margin-top:12px;">
+      <label class="form-label">Contraseña</label>
+      <input class="form-input" type="password" placeholder="••••••••"/>
+    </div>
+    <button class="btn-send" style="margin-top:16px;" onclick="alert('⚙️ Función de admin disponible en la versión completa con Firebase Auth.')">🔓 Iniciar Sesión</button>
+  </div>
+</div>
+
+<script>
+// ===== VIDEO FUNCTIONS =====
+function openVideo(url) {
+  if (!url) { alert('📹 Este video será cargado próximamente por el administrador.'); return; }
+  document.getElementById('videoFrame').src = url + '?autoplay=1';
+  document.getElementById('videoModal').classList.add('show');
+}
+function closeVideo() {
+  document.getElementById('videoFrame').src = '';
+  document.getElementById('videoModal').classList.remove('show');
+}
+document.getElementById('videoModal').addEventListener('click', function(e) {
+  if (e.target === this) closeVideo();
+});
+
+// ===== VIDEO FILTER =====
+function filterVideos(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.video-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// ===== EXERCISE GRADING =====
+const answers = { q1: 'b', q2: "don't like", q3: 'b', q4: 'false' };
+function gradeExercise() {
+  let score = 0; const total = 4;
+  const fb = [];
+  // Q1
+  const q1 = document.querySelector('input[name="q1"]:checked');
+  const q1Val = q1 ? q1.value : null;
+  document.querySelectorAll('input[name="q1"]').forEach(r => {
+    const lbl = r.parentElement;
+    if (r.value === answers.q1) lbl.classList.add('correct');
+    else if (r.checked) lbl.classList.add('incorrect');
+  });
+  if (q1Val === answers.q1) { score++; fb.push({ok:true, text:'Pregunta 1: ✅ Correcto — "goes" es la forma correcta para She/He/It.'}); }
+  else { fb.push({ok:false, text:'Pregunta 1: ❌ Incorrecto — La respuesta correcta es "goes" (3ª persona singular).'}); }
+
+  // Q2
+  const q2Val = document.getElementById('q2').value.trim().toLowerCase();
+  const q2El = document.getElementById('q2');
+  if (q2Val === "don't like" || q2Val === "do not like") {
+    score++; q2El.classList.add('correct');
+    fb.push({ok:true, text:"Pregunta 2: ✅ Correcto — \"don't like\" es la forma negativa correcta."});
+  } else {
+    q2El.classList.add('incorrect');
+    fb.push({ok:false, text:"Pregunta 2: ❌ Incorrecto — La respuesta es \"don't like\" (do not like)."});
+  }
+
+  // Q3
+  const q3 = document.querySelector('input[name="q3"]:checked');
+  const q3Val = q3 ? q3.value : null;
+  document.querySelectorAll('input[name="q3"]').forEach(r => {
+    const lbl = r.parentElement;
+    if (r.value === answers.q3) lbl.classList.add('correct');
+    else if (r.checked) lbl.classList.add('incorrect');
+  });
+  if (q3Val === answers.q3) { score++; fb.push({ok:true, text:"Pregunta 3: ✅ Correcto — \"He doesn't work here\" es gramaticalmente correcta."}); }
+  else { fb.push({ok:false, text:"Pregunta 3: ❌ Incorrecto — La correcta es \"He doesn't work here\"."}) }
+
+  // Q4
+  const q4 = document.querySelector('input[name="q4"]:checked');
+  const q4Val = q4 ? q4.value : null;
+  document.querySelectorAll('input[name="q4"]').forEach(r => {
+    const lbl = r.parentElement;
+    if (r.value === answers.q4) lbl.classList.add('correct');
+    else if (r.checked) lbl.classList.add('incorrect');
+  });
+  if (q4Val === answers.q4) { score++; fb.push({ok:true, text:"Pregunta 4: ✅ Correcto — Con He/She/It se usa \"Does\", no \"Do\"."}); }
+  else { fb.push({ok:false, text:"Pregunta 4: ❌ Incorrecto — False: con He/She/It se usa \"Does\"."}) }
+
+  const pct = Math.round((score/total)*100);
+  let msg = '';
+  if (pct >= 90) msg = '🏆 ¡Excelente! Dominaste este tema perfectamente.';
+  else if (pct >= 70) msg = '👍 ¡Muy bien! Repasa los puntos marcados en rojo.';
+  else if (pct >= 50) msg = '📚 Sigue practicando, vas por buen camino.';
+  else msg = '🎥 Te recomendamos repasar los videos de esta unidad antes de intentarlo de nuevo.';
+
+  document.getElementById('resultScore').textContent = score + '/' + total + ' — ' + pct + '%';
+  document.getElementById('resultMsg').textContent = msg;
+  const fbEl = document.getElementById('feedbackItems');
+  fbEl.innerHTML = fb.map(f => `<div class="feedback-item ${f.ok?'fb-correct':'fb-incorrect'}">${f.text}</div>`).join('');
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('resultBox').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function retryExercise() {
+  document.querySelectorAll('input[name="q1"], input[name="q2"], input[name="q3"], input[name="q4"]').forEach(r => r.checked = false);
+  document.querySelectorAll('.option-label').forEach(l => l.classList.remove('correct','incorrect'));
+  document.getElementById('q2').value = '';
+  document.getElementById('q2').classList.remove('correct','incorrect');
+  document.getElementById('resultBox').classList.remove('show');
+}
+
+// ===== TASK TIMER =====
+let taskTimer = null;
+let taskSeconds = 600;
+let taskStarted = false;
+
+function startTask() {
+  const name = document.getElementById('studentName').value.trim();
+  if (!name) { alert('⚠️ Por favor escribe tu nombre antes de comenzar.'); return; }
+  document.getElementById('taskStartScreen').classList.add('hide');
+  document.getElementById('taskBody').classList.add('show');
+  document.getElementById('greetingName').textContent = name;
+  taskStarted = true;
+  taskTimer = setInterval(tickTimer, 1000);
+}
+
+function tickTimer() {
+  taskSeconds--;
+  const m = Math.floor(taskSeconds/60);
+  const s = taskSeconds % 60;
+  const display = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const el = document.getElementById('timerDisplay');
+  el.textContent = display;
+  if (taskSeconds <= 120) el.classList.add('warning');
+  if (taskSeconds <= 0) {
+    clearInterval(taskTimer);
+    submitTask(true);
+  }
+}
+
+function updateProgress() {
+  let answered = 0;
+  if (document.querySelector('input[name="tq1"]:checked')) answered++;
+  if (document.getElementById('tq2').value.trim()) answered++;
+  if (document.querySelector('input[name="tq3"]:checked')) answered++;
+  if (document.querySelector('input[name="tq4"]:checked')) answered++;
+  document.getElementById('taskProgress').style.width = (answered/4*100) + '%';
+}
+
+const taskAnswers = { tq1: 'b', tq2: 'ate', tq3: 'a', tq4: 'b' };
+function submitTask(auto) {
+  if (taskTimer) clearInterval(taskTimer);
+  if (!taskStarted) return;
+  const timeUsed = 600 - taskSeconds;
+  const m = Math.floor(timeUsed/60); const s = timeUsed % 60;
+  let score = 0; const total = 4; const fb = [];
+
+  const tq1 = document.querySelector('input[name="tq1"]:checked');
+  if (tq1 && tq1.value === taskAnswers.tq1) { score++; fb.push({ok:true,text:'P1: ✅ Correcto — "children" es el plural irregular de "child".'}); }
+  else fb.push({ok:false,text:'P1: ❌ Incorrecto — La respuesta correcta es "children".'});
+
+  const tq2 = document.getElementById('tq2').value.trim().toLowerCase();
+  if (tq2 === 'ate') { score++; fb.push({ok:true,text:'P2: ✅ Correcto — El pasado de "eat" es "ate".'}); }
+  else fb.push({ok:false,text:'P2: ❌ Incorrecto — El pasado de "eat" es "ate".'});
+
+  const tq3 = document.querySelector('input[name="tq3"]:checked');
+  if (tq3 && tq3.value === taskAnswers.tq3) { score++; fb.push({ok:true,text:'P3: ✅ Correcto — "Can" se usa para preguntar habilidades en presente.'}); }
+  else fb.push({ok:false,text:'P3: ❌ Incorrecto — Se usa "Can" para habilidades en presente.'});
+
+  const tq4 = document.querySelector('input[name="tq4"]:checked');
+  if (tq4 && tq4.value === taskAnswers.tq4) { score++; fb.push({ok:true,text:'P4: ✅ Correcto — El opuesto de "hot" es "cold".'}); }
+  else fb.push({ok:false,text:'P4: ❌ Incorrecto — El opuesto de "hot" es "cold".'});
+
+  const pct = Math.round((score/total)*100);
+  let msg = (pct>=90?'🏆 ¡Excelente trabajo!':pct>=70?'👍 ¡Bien hecho!':pct>=50?'📚 Sigue practicando.':'🎥 Repasa el material antes del próximo intento.');
+  msg += ` | ⏱ Tiempo usado: ${m}m ${s}s` + (auto ? ' | ⚠️ Entregado automáticamente.' : '');
+
+  document.getElementById('taskResultScore').textContent = score+'/'+total+' — '+pct+'%';
+  document.getElementById('taskResultMsg').textContent = msg;
+  document.getElementById('taskFeedback').innerHTML = fb.map(f=>`<div class="feedback-item ${f.ok?'fb-correct':'fb-incorrect'}">${f.text}</div>`).join('');
+  document.getElementById('taskResultBox').classList.add('show');
+  document.getElementById('timerDisplay').textContent = '00:00';
+  document.getElementById('taskResultBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+  taskStarted = false;
+}
+
+// ===== STARS =====
+let currentRating = 0;
+function rateStar(n) {
+  currentRating = n;
+  document.querySelectorAll('.star').forEach((s,i) => {
+    s.classList.toggle('active', i < n);
+  });
+}
+
+// ===== CHAR COUNT =====
+document.getElementById('commenterMsg').addEventListener('input', function() {
+  document.getElementById('charCount').textContent = this.value.length + '/500';
+});
+
+// ===== SEND COMMENT =====
+function sendComment() {
+  const name = document.getElementById('commenterName').value.trim() || 'Anónimo';
+  const type = document.getElementById('commenterType').value;
+  const msg = document.getElementById('commenterMsg').value.trim();
+  if (!msg) { alert('⚠️ Por favor escribe tu comentario antes de enviar.'); return; }
+  const stars = '★'.repeat(currentRating) + '☆'.repeat(5-currentRating);
+  const div = document.createElement('div');
+  div.className = 'comment-item fade-up';
+  div.innerHTML = `
+    <div class="comment-meta"><span class="comment-author">👤 ${name}</span><span class="comment-date">Ahora</span></div>
+    <div class="comment-text">${msg}</div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:6px;">
+      <span class="comment-type">${type}</span>
+      <span class="comment-stars">${stars}</span>
+    </div>`;
+  document.getElementById('newCommentsArea').prepend(div);
+  document.getElementById('commenterName').value='';
+  document.getElementById('commenterMsg').value='';
+  document.getElementById('charCount').textContent='0/500';
+  document.querySelectorAll('.star').forEach(s=>s.classList.remove('active'));
+  currentRating=0;
+  document.getElementById('commentSuccess').style.display='block';
+  setTimeout(()=>document.getElementById('commentSuccess').style.display='none',4000);
+}
+
+// ===== SMOOTH NAV HIGHLIGHT =====
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', ()=>{
+  let cur='';
+  sections.forEach(s=>{ if(window.scrollY >= s.offsetTop-120) cur=s.id; });
+  navLinks.forEach(a=>{ a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
+});
+</script>
+</body>
+</html>
